@@ -83,6 +83,7 @@ try{
     if($Server){$a+=" -Server `"$Server`""}
     if($Lighting){$a+=' -Lighting'};if($NoLogo){$a+=' -NoLogo'};if($Undo){$a+=' -Undo'}
     Start-Process powershell.exe -ArgumentList $a -Verb RunAs
+    $NoPause=$true # the new window shows the result
     return
   }
   $exe=Join-Path $Game 'game.exe'
