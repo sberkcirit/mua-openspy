@@ -17,6 +17,18 @@ Host your own online server for **Marvel: Ultimate Alliance** (2006, PC) and fix
 | Lighting online (optional) | The game turns Advanced Lighting off when you go online; `-Lighting` prevents that. **Experimental.** |
 | Menu logo | Replaces the "gamespy" word with CiritYazılım. Turn it off with `-NoLogo`. |
 
+## Download
+
+Get one file from [Releases](https://github.com/sberkcirit/mua-openspy/releases):
+
+| File | For |
+|---|---|
+| `MUA-OpenSpy-Setup` (exe) | Everyone. You choose what to install. |
+| `MUA-OpenSpy-Host` (zip) | The person hosting the server. Includes the player files, because the host must create the room. |
+| `MUA-OpenSpy-Client` (zip) | Friends who only join. |
+
+The setup program is not signed, so Windows may show a warning. The zip files do the same job with scripts you can read.
+
 ## Requirements
 
 - 64-bit Windows 10/11 and the PC version of the game
@@ -91,6 +103,18 @@ Marvel: Ultimate Alliance (2006, PC) için kendi online sunucunu kurma ve modern
 | Kol tuşları | XInput kollarında yanlış eşleşen tuşları düzeltir. |
 | Online'da ışıklandırma (isteğe bağlı) | Oyun online'a girerken Advanced Lighting'i kapatır, `-Lighting` bunu engeller. **Deneysel.** |
 | Menü logosu | "gamespy" yazısı yerine CiritYazılım. `-NoLogo` ile kapatılır. |
+
+### İndirme
+
+[Releases](https://github.com/sberkcirit/mua-openspy/releases) sayfasından tek dosya yeter:
+
+| Dosya | Kim için |
+|---|---|
+| `MUA-OpenSpy-Setup` (exe) | Herkes. Ne kurulacağını sen seçersin. |
+| `MUA-OpenSpy-Host` (zip) | Sunucuyu kuran kişi. Odayı host kurmak zorunda olduğu için oyuncu dosyaları da içinde. |
+| `MUA-OpenSpy-Client` (zip) | Sadece katılacak arkadaşlar. |
+
+Kurulum programı imzasız olduğu için Windows uyarı gösterebilir. ZIP'ler aynı işi okuyabileceğin betiklerle yapar.
 
 ### Gerekenler
 
