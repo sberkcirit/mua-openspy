@@ -1,10 +1,10 @@
 # MUA OpenSpy
 
+**[Download](https://github.com/sberkcirit/mua-openspy/releases)** · [Requirements](#requirements) · [Troubleshooting](#troubleshooting) · **[Türkçe](#türkçe)**
+
 Host your own online server for **Marvel: Ultimate Alliance** (2006, PC) and fix the game for modern Windows.
 
 **No game files included.** You need your own installed copy. The scripts patch your files and back up the originals.
-
-[Türkçe açıklama aşağıda](#türkçe)
 
 ## What it does
 
@@ -119,6 +119,8 @@ The scripts and code in this repository are under the [MIT](LICENSE) license. Th
 ---
 
 ## Türkçe
+
+**[İndir](https://github.com/sberkcirit/mua-openspy/releases)** · [Gerekenler](#gerekenler) · [Sorun çıkarsa](#sorun-çıkarsa) · [English](#mua-openspy)
 
 Marvel: Ultimate Alliance (2006, PC) için kendi online sunucunu kurma ve modern Windows düzeltmeleri.
 
