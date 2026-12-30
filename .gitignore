@@ -1,0 +1,13 @@
+# Files made by the installer and game files stay out of the repository
+downloads/
+*.exe
+*.dll
+*.igb
+*.log
+*.pid
+*.zip
+game.txt
+server.txt
+fixed-controllers.txt
+shortcut-created.txt
+check.txt
