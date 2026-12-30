@@ -33,7 +33,26 @@ The setup program is not signed, so Windows may show a warning. The zip files do
 
 - 64-bit Windows 10/11 and the PC version of the game
 - [Tailscale](https://tailscale.com/download) for everyone, on the same network
-- Only for the server owner: WSL 2 and [Python 3](https://www.python.org/downloads/)
+- An administrator account; Windows asks for permission during installation
+
+Only the server owner also needs:
+
+- [Python 3.8 or newer](https://www.python.org/downloads/). Tick **Add to PATH** in its installer.
+- WSL 2 (steps below). Windows 10 must be version 2004 or newer.
+- Virtualization turned on in the BIOS/UEFI. Task Manager > Performance > CPU shows "Virtualization: Enabled".
+- About 10 GB of free disk space
+
+You do not need to install Ubuntu or Docker yourself; `INSTALL-SERVER.cmd` sets up both.
+
+### Installing WSL
+
+Open PowerShell as administrator and run:
+
+```powershell
+wsl --install --no-distribution
+```
+
+Restart the PC. If WSL was already installed, run `wsl --update` instead. Then continue with `INSTALL-SERVER.cmd`.
 
 ## Server owner
 
@@ -62,8 +81,20 @@ If the game is in another folder, or to use options, run it from a terminal:
 
 `RESTORE-GAME.cmd` undoes everything: it restores the game files and the hosts entries.
 
+## Removing the server
+
+`RESTORE-GAME.cmd` only restores the game. To remove the server too, run this in PowerShell as administrator. It permanently deletes the server and its data:
+
+```powershell
+wsl --unregister MUA-Server
+Get-NetFirewallRule -Group "MUA Private" | Remove-NetFirewallRule
+```
+
+WSL, Python and Tailscale stay installed.
+
 ## Troubleshooting
 
+- **WSL could not be installed:** follow [Installing WSL](#installing-wsl), check that virtualization is on, then run `INSTALL-SERVER.cmd` again.
 - **"is not the version these patches were made for":** your `game.exe` or `libIGDisplay.dll` is a different version. No game file is changed.
 - **"Unable to join":** the PC running the server must create the room. Joining a room created by someone else is not supported.
 - **Server looks off:** check that Tailscale is connected on both sides and that the `START-SERVER.cmd` window is open on the server.
@@ -120,7 +151,26 @@ Kurulum programı imzasız olduğu için Windows uyarı gösterebilir. ZIP'ler a
 
 - Windows 10/11 64 bit ve oyunun PC sürümü
 - Herkeste [Tailscale](https://tailscale.com/download), birbirini gören aynı ağda
-- Sadece sunucuyu kuranda: WSL 2 ve [Python 3](https://www.python.org/downloads/)
+- Yönetici hesabı, kurulum sırasında Windows izin ister
+
+Sadece sunucuyu kuran kişide ayrıca:
+
+- [Python 3.8 veya yenisi](https://www.python.org/downloads/). Kurarken **Add to PATH** kutusunu işaretle.
+- WSL 2 (adımlar aşağıda). Windows 10 en az 2004 sürümü olmalı.
+- BIOS/UEFI'de sanallaştırma açık olmalı. Görev Yöneticisi > Performans > CPU'da "Sanallaştırma: Etkin" yazar.
+- Yaklaşık 10 GB boş disk alanı
+
+Ubuntu ve Docker'ı ayrıca kurman gerekmez, `INSTALL-SERVER.cmd` ikisini de kurar.
+
+#### WSL'i kurma
+
+PowerShell'i yönetici olarak aç ve çalıştır:
+
+```powershell
+wsl --install --no-distribution
+```
+
+Bilgisayarı yeniden başlat. WSL zaten kuruluysa bunun yerine `wsl --update` çalıştır. Sonra `INSTALL-SERVER.cmd` ile devam et.
 
 ### Sunucuyu kuran kişi
 
@@ -149,8 +199,20 @@ Oyun başka klasördeyse ya da seçenek istersen komut satırından:
 
 Geri almak için `RESTORE-GAME.cmd`: dosyaları ve hosts kayıtlarını eski hâline getirir.
 
+### Sunucuyu kaldırma
+
+`RESTORE-GAME.cmd` sadece oyunu eski hâline getirir. Sunucuyu da kaldırmak için yönetici PowerShell'de şunları çalıştır. Sunucu ve verileri kalıcı olarak silinir:
+
+```powershell
+wsl --unregister MUA-Server
+Get-NetFirewallRule -Group "MUA Private" | Remove-NetFirewallRule
+```
+
+WSL, Python ve Tailscale kurulu kalır.
+
 ### Sorun çıkarsa
 
+- **WSL kurulamadı:** [WSL'i kurma](#wsli-kurma) adımlarını izle, sanallaştırmanın açık olduğuna bak ve `INSTALL-SERVER.cmd` dosyasını yeniden çalıştır.
 - **"is not the version these patches were made for":** `game.exe` ya da `libIGDisplay.dll` farklı bir sürüm. Hiçbir şey değiştirilmez.
 - **"Unable to join":** Odayı sunucuyu çalıştıran bilgisayar kurmalı. Başka birinin kurduğu odaya girmek desteklenmiyor.
 - **Sunucu kapalı görünüyor:** İki tarafta da Tailscale'in bağlı olduğuna, sunucuda `START-SERVER.cmd` penceresinin açık olduğuna bak.

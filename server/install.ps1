@@ -6,7 +6,7 @@ try{
   if(!(HasDistro)){
     Write-Host 'Installing Ubuntu 24.04 in WSL (MUA-Server)...'
     wsl.exe --install Ubuntu-24.04 --name $distro --no-launch
-    if($LASTEXITCODE -or !(HasDistro)){throw 'Could not install WSL. Run "wsl --update", restart the computer and try again.'}
+    if($LASTEXITCODE -or !(HasDistro)){throw 'Could not install Linux in WSL. If WSL is not installed, run "wsl --install --no-distribution" in PowerShell as administrator and restart the computer. If it is installed, run "wsl --update". Virtualization must be on in the BIOS. Then try again.'}
   }
   $sh=LinuxPath 'install.sh'
   Write-Host 'Preparing Docker and OpenSpy. The first installation downloads a few GB.'
